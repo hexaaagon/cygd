@@ -5,6 +5,7 @@ const JUMP_VELOCITY = -250.0
 const MAX_JUMPS = 2  # Ground jump + 1 double jump
 
 @onready var animated_sprite = $AnimatedSprite2D
+@onready var coyote_timer: Timer = $CoyoteTimer
 
 var jumps_left = MAX_JUMPS
 
@@ -18,11 +19,11 @@ func _physics_process(delta: float) -> void:
 		jumps_left = MAX_JUMPS
 
 	# Handle jump (press once for each jump)
-	if Input.is_action_just_pressed("jump") and jumps_left > 0:
+	if Input.is_action_just_pressed("jump") and jumps_left > 0 and not Killzone.is_dying:
 		velocity.y = JUMP_VELOCITY
 
 		# Animation for jump types
-		if jumps_left == MAX_JUMPS: # first jump
+		if jumps_left == MAX_JUMPS and not Killzone.is_dying: # first jump
 			animated_sprite.play("jump")
 		else: # second jump
 			animated_sprite.play("roll")
@@ -33,13 +34,15 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("move_left", "move_right")
 	
 	# Flip sprite based on direction
-	if direction > 0:
+	if Killzone.is_dying:
+		pass
+	elif direction > 0:
 		animated_sprite.flip_h = false
 	elif direction < 0:
 		animated_sprite.flip_h = true
 
 	# Play ground animations
-	if is_on_floor():
+	if is_on_floor() and not Killzone.is_dying:
 		if direction == 0:
 			animated_sprite.play("idle")
 		else:
@@ -50,7 +53,9 @@ func _physics_process(delta: float) -> void:
 			animated_sprite.play("jump")
 	
 	# Apply movement
-	if direction:
+	if Killzone.is_dying:
+		pass
+	elif direction:
 		velocity.x = direction * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)

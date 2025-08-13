@@ -253,7 +253,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_qhqgy"]
 radius = 10.8676
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" groups=["Player"]]
 z_index = 5
 position = Vector2(0, -14)
 scale = Vector2(1.12963, 1.12963)
@@ -271,3 +271,7 @@ position = Vector2(-0.460907, 6.91363)
 rotation = 3.14159
 scale = Vector2(0.484961, 0.466525)
 shape = SubResource("CircleShape2D_qhqgy")
+
+[node name="CoyoteTimer" type="Timer" parent="."]
+wait_time = 0.15
+one_shot = true
